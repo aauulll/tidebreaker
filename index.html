@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tidebreaker: puzzle jalur kabel. Sambungkan setiap pasangan terminal tanpa persilangan.">
+<meta name="theme-color" content="#0f1a21">
+<title>Tidebreaker</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1a21'/%3E%3Cpath d='M7 9h9v14h9' fill='none' stroke='%236fc3b8' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='9' r='3.5' fill='%236fc3b8'/%3E%3Ccircle cx='25' cy='23' r='3.5' fill='%23e0b56a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <h1>Tidebreaker</h1>
+    <div class="toggles">
+      <button id="overclock" type="button" aria-pressed="false" title="Batas waktu (O)">Overclock</button>
+      <button id="mute" type="button" aria-pressed="true" title="Suara (M)">Suara</button>
+    </div>
+  </header>
+
+  <nav id="levels" aria-label="Pilih level"></nav>
+
+  <dl class="panel">
+    <div><dt>Level</dt><dd id="s-level">1</dd></div>
+    <div><dt>Sisa langkah</dt><dd id="s-steps">0</dd></div>
+    <div><dt>Tersambung</dt><dd id="s-links">0/0</dd></div>
+    <div><dt id="s-timelabel">Bintang</dt><dd id="s-time">–</dd></div>
+  </dl>
+
+  <div id="stage">
+    <canvas id="board" tabindex="0" role="application" aria-label="Papan kabel. Panah atau WASD untuk bergerak, Spasi untuk memegang kabel."></canvas>
+    <div id="overlay" hidden>
+      <p id="o-title"></p>
+      <p id="o-text"></p>
+      <div>
+        <button id="o-retry" type="button">Ulangi</button>
+        <button id="o-next" type="button">Level berikutnya</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <div class="actions">
+    <button id="reset" type="button">Reset level (R)</button>
+    <button id="wipe" type="button">Hapus progres</button>
+  </div>
+
+  <details>
+    <summary>Cara bermain</summary>
+    <ul>
+      <li>Sambungkan setiap pasangan terminal berhuruf sama. Kabel hanya berjalan mendatar atau tegak.</li>
+      <li>Blok arsir dan terminal lain tidak bisa dilewati. Menabrak kabel lain akan <b>memotongnya</b>, dan langkah kabel yang terpotong hangus.</li>
+      <li>Mundur di kabel sendiri mengembalikan langkah.</li>
+      <li>Pointer: tekan terminal atau kabel, lalu seret.</li>
+      <li>Keyboard: panah/WASD bergerak, Spasi/Enter pegang atau lepas, Backspace mundur, Esc lepas, 1–6 pilih level.</li>
+      <li>Overclock: ada hitung mundur yang mulai saat langkah pertama.</li>
+    </ul>
+  </details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
